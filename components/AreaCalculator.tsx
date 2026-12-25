@@ -2,11 +2,15 @@
 
 import { useState } from "react";
 
+function formatWithoutRounding(value: number) {
+  return (Math.trunc(value * 1000) / 1000).toFixed(3);
+}
+
 export default function AreaCalculator({ mode = "range" }: { mode?: "range" | "number" }) {
   const [gaj, setGaj] = useState(mode === "range" ? 150 : 100);
   const [floors, setFloors] = useState(2);
   const floorAreaGaj = gaj * floors;
-  const floorAreaSqFt = Math.round(floorAreaGaj * 9);
+  const floorAreaSqFt = floorAreaGaj * 9;
   const plotScale = 0.76 + ((gaj - 50) / 450) * 0.48;
 
   if (mode === "number") {
@@ -14,7 +18,7 @@ export default function AreaCalculator({ mode = "range" }: { mode?: "range" | "n
       <h2>Plot area calculator</h2>
       <label htmlFor="plot-size">Plot size in gaj (sq yard)</label>
       <input id="plot-size" type="number" min="0" value={gaj} onChange={(event) => setGaj(Math.max(0, Number(event.target.value)))} />
-      <p className="area-result" aria-live="polite">{(gaj * 9).toFixed(0)} sq ft · {(gaj * 0.83612736).toFixed(1)} sq m</p>
+      <p className="area-result" aria-live="polite">{formatWithoutRounding(gaj * 9)} sq ft · {formatWithoutRounding(gaj * 0.83612736)} sq m</p>
     </div>;
   }
 
@@ -26,8 +30,8 @@ export default function AreaCalculator({ mode = "range" }: { mode?: "range" | "n
       <label className="plot-size-label" htmlFor="plot-gaj">Plot size: <strong aria-live="polite">{gaj} gaj</strong></label>
       <input className="plot-range" id="plot-gaj" type="range" aria-label="Adjust plot size" min={50} max={500} step={10} value={gaj} onChange={(event) => setGaj(event.currentTarget.valueAsNumber)} />
       <div className="floor-options" role="group" aria-label="Number of floors">{[1, 2, 3, 4].map((value) => <button type="button" key={value} aria-pressed={floors === value} onClick={() => setFloors(value)}>{value}F</button>)}</div>
-      <p className="plot-total" aria-live="polite">{floorAreaGaj.toLocaleString("en-IN")} gaj</p>
-      <p className="plot-total-secondary">{floorAreaSqFt.toLocaleString("en-IN")} sq ft total built-up area</p>
+      <p className="plot-total" aria-live="polite">{formatWithoutRounding(floorAreaGaj)} gaj</p>
+      <p className="plot-total-secondary">{formatWithoutRounding(floorAreaSqFt)} sq ft total built-up area</p>
       <p className="plot-note">Plot stays {gaj} gaj; this total adds the area across {floors} {floors === 1 ? "floor" : "floors"}.</p>
     </div>
     <div className="plot-visual" aria-hidden="true">
