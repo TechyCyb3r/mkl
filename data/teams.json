@@ -1,0 +1,29 @@
+{
+  "title": "Our team",
+  "members": [
+    {
+      "id": 1,
+      "name": "[NAME]",
+      "role": "[ROLE · QUALIFICATION]",
+      "bio": "[THEIR QUOTE]"
+    },
+    {
+      "id": 2,
+      "name": "[NAME]",
+      "role": "[ROLE · QUALIFICATION]",
+      "bio": "[THEIR QUOTE]"
+    },
+    {
+      "id": 3,
+      "name": "[NAME]",
+      "role": "[ROLE · QUALIFICATION]",
+      "bio": "[THEIR QUOTE]"
+    },
+    {
+      "id": 4,
+      "name": "[NAME]",
+      "role": "[ROLE · QUALIFICATION]",
+      "bio": "[THEIR QUOTE]"
+    }
+  ]
+}
